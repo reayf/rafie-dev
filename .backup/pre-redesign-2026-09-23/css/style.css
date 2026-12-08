@@ -1,0 +1,903 @@
+/* =========================================================
+   RAFIE.DEV — Personal Branding
+   Struktur: Token → Base → Layer dekorasi → Komponen → Section
+   ========================================================= */
+
+/* ---------- 1. TOKEN & TEMA ----------
+   Palet diambil langsung dari artwork lanyard BAKTI ELECTICS (assets/):
+   navy #181860 (24% piksel), kuning #f0f060 (15%), off-white, pink, hijau tua.
+   Sengaja BUKAN "hitam + neon hijau + ungu" — kombinasi itu ciri khas
+   tampilan yang digenerate AI, dan gak ada hubungannya sama Rafie. */
+:root {
+  --bg:        #0f1435;   /* navy tua, bukan hitam */
+  --bg-2:      #161d4d;
+  --surface:   rgba(242,240,228,.05);
+  --surface-2: rgba(242,240,228,.09);
+  --line:      rgba(242,240,228,.17);
+  --text:      #f2f0e4;   /* off-white hangat, kesan kertas */
+  --muted:     #9aa2c4;
+  --accent:    #f2ef4e;   /* kuning lanyard */
+  --accent-2:  #f4849b;   /* pink lanyard, dipakai irit */
+  --ink:       #0f1435;   /* teks di atas warna aksen */
+
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Archivo", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", ui-monospace, monospace;
+
+  /* Sudut dibikin tajam. Rounded gede di semua elemen itu default AI. */
+  --r-sm: 2px;
+  --r-md: 3px;
+  --r-lg: 4px;
+
+  --pad: clamp(20px, 5vw, 90px);
+  --ease: cubic-bezier(.16,1,.3,1);
+}
+
+/* Kertas — terang, editorial. Tinta navy, sorotan kuning. */
+[data-theme="kertas"] {
+  --bg: #f3f0e4; --bg-2: #e9e5d5;
+  --text: #14162e; --muted: #5f6076;
+  --accent: #1c2a8c; --accent-2: #d94f6a;
+  --line: rgba(20,22,46,.18);
+  --surface: rgba(20,22,46,.045);
+  --surface-2: rgba(20,22,46,.085);
+  --ink: #f3f0e4;
+}
+
+/* Hijau tua — dari blok hijau #006048 di lanyard */
+[data-theme="rimba"] {
+  --bg: #06231c; --bg-2: #0b3128;
+  --text: #eef0e2; --muted: #86a396;
+  --accent: #f2ef4e; --accent-2: #f4849b;
+  --line: rgba(238,240,226,.16);
+  --surface: rgba(238,240,226,.05);
+  --surface-2: rgba(238,240,226,.09);
+  --ink: #06231c;
+}
+
+/* Arang — nyaris hitam, satu aksen oranye bata. Tanpa neon. */
+[data-theme="arang"] {
+  --bg: #14100d; --bg-2: #1e1915;
+  --text: #ece5da; --muted: #948b7f;
+  --accent: #e2622b; --accent-2: #d8c9a3;
+  --line: rgba(236,229,218,.15);
+  --surface: rgba(236,229,218,.045);
+  --surface-2: rgba(236,229,218,.085);
+  --ink: #14100d;
+}
+
+/* ---------- 2. BASE ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background .6s var(--ease), color .6s var(--ease);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.is-locked { overflow: hidden; }
+
+/* Judul pakai Bricolage Grotesque — huruf-hurufnya agak nyeleneh dan
+   jelas dipilih, bukan Space Grotesk/Inter yang jadi default semua orang. */
+h1, h2, h3,
+.section__title, .contact__big, .preloader__word, .work__title,
+.stat b, .marquee__item, .nav__brandtext, .about__text p:first-child,
+.idcard__info b, .hero__tagline {
+  font-family: var(--font-display);
+  letter-spacing: -.02em;
+}
+
+::selection { background: var(--accent); color: var(--ink); }
+
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-2); }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ---------- 3. LAYER DEKORASI ---------- */
+/* Pita lanyard berjalan. z-index -1: di belakang seluruh isi halaman,
+   tapi di depan warna dasar body. */
+.bgfx {
+  position: fixed; inset: 0; z-index: -1;
+  width: 100%; height: 100%; pointer-events: none;
+}
+
+/* inset kecil + steps jarang = repaint minim (dulu -50% = 4x luas layar) */
+.grain {
+  position: fixed; inset: -8%;
+  z-index: 9998; pointer-events: none; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 10s steps(5) infinite;
+}
+@keyframes grain {
+  0%,100% { transform: translate(0,0) }
+  20% { transform: translate(-2%,1.5%) }
+  40% { transform: translate(1.5%,-2%) }
+  60% { transform: translate(-1%,-1.5%) }
+  80% { transform: translate(2%,1%) }
+}
+
+/* Blob gradient blur & scanline dibuang: dua-duanya penanda paling khas
+   tampilan generate-an AI, dan dua-duanya paling mahal buat GPU. */
+
+/* kursor custom */
+.cursor { position: fixed; inset: 0; z-index: 9999; pointer-events: none; display: none; }
+@media (hover: hover) and (pointer: fine) { .cursor { display: block; } body { cursor: none; } a, button, input, textarea, .rail { cursor: none; } }
+
+.cursor__dot, .cursor__ring {
+  position: absolute; top: 0; left: 0;
+  transform: translate(-50%,-50%); border-radius: 50%;
+}
+.cursor__dot { width: 6px; height: 6px; background: var(--accent); }
+.cursor__ring {
+  width: 38px; height: 38px; border: 1px solid var(--accent);
+  display: grid; place-items: center;
+  transition: width .3s var(--ease), height .3s var(--ease), background .3s, border-color .3s;
+}
+.cursor__label {
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: .06em;
+  color: var(--ink); opacity: 0; transform: scale(.6); transition: .25s var(--ease);
+  text-transform: uppercase; white-space: nowrap;
+}
+.cursor.is-hover .cursor__ring { width: 58px; height: 58px; background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.cursor.is-label .cursor__ring { width: 74px; height: 74px; background: var(--accent); border-color: var(--accent); }
+.cursor.is-label .cursor__label { opacity: 1; transform: scale(1); }
+.cursor.is-label .cursor__dot { opacity: 0; }
+.cursor.is-down .cursor__ring { width: 26px; height: 26px; }
+
+/* progress bar */
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 900; background: transparent; }
+.progress i { display: block; height: 100%; width: 0%; background: var(--accent); }
+
+/* ---------- 4. PRELOADER ---------- */
+.preloader {
+  position: fixed; inset: 0; z-index: 9990;
+  background: var(--bg); display: grid; place-items: center;
+  transition: opacity .6s var(--ease), visibility .6s;
+}
+.preloader.is-done { opacity: 0; visibility: hidden; }
+.preloader__inner { width: min(520px, 82vw); text-align: left; }
+.preloader__word {
+  font-size: clamp(28px, 7vw, 62px); font-weight: 700; letter-spacing: -.03em; line-height: 1;
+  margin-bottom: 22px;
+}
+.preloader__word span { display: inline-block; animation: preIn .5s var(--ease) both; }
+@keyframes preIn { from { transform: translateY(90%) rotate(6deg); opacity: 0 } }
+.preloader__bar { height: 2px; background: var(--line); overflow: hidden; }
+.preloader__bar i { display: block; height: 100%; width: 0%; background: var(--accent); }
+.preloader__meta {
+  display: flex; align-items: baseline; gap: 2px; margin-top: 12px;
+  font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+}
+.preloader__file { margin-left: auto; color: var(--accent); }
+
+/* ---------- 5. NAV ---------- */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 800;
+  display: flex; align-items: center; gap: 20px;
+  padding: 16px var(--pad);
+  transition: background .4s, padding .4s, border-color .4s;
+  border-bottom: 1px solid transparent;
+}
+.nav.is-stuck {
+  background: var(--bg);
+  border-bottom-color: var(--line); padding-top: 10px; padding-bottom: 10px;
+}
+
+.nav__brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.nav__mark {
+  width: 34px; height: 34px; display: grid; place-items: center;
+  background: var(--accent); color: var(--ink); border-radius: 9px;
+  font-weight: 700; transition: transform .5s var(--ease);
+}
+.nav__brand:hover .nav__mark { transform: rotate(-90deg) scale(1.08); }
+.nav__brandtext { letter-spacing: -.02em; }
+.nav__brandtext i { color: var(--accent); font-style: normal; }
+
+.nav__links { position: relative; display: flex; gap: 4px; margin-left: auto; }
+.nav__link {
+  position: relative; z-index: 2; padding: 8px 14px; border-radius: 100px;
+  font-size: 13.5px; color: var(--muted); transition: color .3s;
+  display: flex; align-items: center; gap: 7px;
+}
+.nav__link i { font-family: var(--font-mono); font-size: 9.5px; font-style: normal; opacity: .5; }
+.nav__link:hover, .nav__link.is-active { color: var(--text); }
+.nav__link.is-active i { color: var(--accent); opacity: 1; }
+.nav__pill {
+  position: absolute; z-index: 1; top: 0; left: 0; height: 100%;
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: 100px;
+  transition: transform .45s var(--ease), width .45s var(--ease), opacity .3s;
+  opacity: 0;
+}
+
+.nav__tools { display: flex; align-items: center; gap: 15px; }
+.palette { display: flex; gap: 6px; padding: 6px; border: 1px solid var(--line); border-radius: 100px; }
+.palette__sw {
+  width: 15px; height: 15px; border-radius: 50%; background: var(--sw);
+  transition: transform .3s var(--ease), box-shadow .3s; position: relative;
+}
+.palette__sw:hover { transform: scale(1.35); }
+.palette__sw.is-active { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--sw); }
+
+.iconbtn {
+  width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 10px;
+  display: grid; place-items: center; font-family: var(--font-mono); font-size: 12px;
+  transition: .3s var(--ease); background: var(--surface);
+}
+.iconbtn:hover { background: var(--accent); color: var(--ink); border-color: var(--accent); transform: translateY(-2px); }
+.iconbtn.is-on { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+.iconbtn__on { display: none; }
+.iconbtn.is-on .iconbtn__on { display: block; }
+.iconbtn.is-on .iconbtn__off { display: none; }
+
+.burger { display: none; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 10px; }
+.burger i { display: block; width: 16px; height: 1.5px; background: var(--text); margin: 3px auto; transition: .3s var(--ease); }
+.burger.is-open i:first-child { transform: translateY(4.5px) rotate(45deg); }
+.burger.is-open i:last-child { transform: translateY(-4.5px) rotate(-45deg); }
+
+/* ---------- 6. HERO ---------- */
+.hero {
+  position: relative; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 110px var(--pad) 40px;
+  overflow: hidden;
+}
+#heroGL { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+
+.hero__top, .hero__bottom, .hero__center { position: relative; z-index: 3; }
+.hero__top { display: flex; justify-content: space-between; align-items: flex-start; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+.hero__badge { display: flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 100px; background: var(--surface); }
+.hero__badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--accent); animation: pulse 2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 8px transparent } 100% { box-shadow: 0 0 0 0 transparent } }
+.hero__clock { text-align: right; }
+.hero__clock span { display: block; font-size: 15px; color: var(--text); letter-spacing: .05em; }
+.hero__clock em { font-style: normal; }
+
+/* Nama di z-index 3, canvas WebGL di z-index 1 — pitanya mengalir di
+   belakang huruf, sementara hurufnya tetap teks HTML yang tajam. */
+.hero__center {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 12px;
+  padding: 16px 0; pointer-events: none; text-align: center;
+}
+/* Nama lengkap tipis, diapit dua garis yang memanjang sendiri waktu dibuka */
+.hero__eyebrow {
+  display: flex; align-items: center; gap: clamp(10px, 2vw, 20px);
+  font-family: var(--font-mono); font-size: clamp(8.5px, 1vw, 10.5px);
+  color: var(--muted); letter-spacing: .32em; text-transform: uppercase;
+}
+.hero__eyebrow i {
+  display: block; height: 1px; background: var(--accent);
+  width: clamp(20px, 6vw, 84px);
+  animation: ruleIn 1.1s var(--ease) both; animation-delay: .35s;
+}
+@keyframes ruleIn { from { transform: scaleX(0) } }
+
+/* display:block, bukan flex — biar letter-spacing negatifnya kerja persis
+   kayak teks biasa. Flex naruh tiap huruf jadi item terpisah dan spasinya kacau. */
+.hero__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(58px, 16vw, 250px);
+  font-weight: 800; line-height: .82; letter-spacing: -.055em;
+  color: var(--text);
+}
+
+.hero__ltr {
+  display: inline-block; will-change: transform;
+  transition: transform .5s var(--ease);   /* balik pelan pas kursor pergi */
+}
+.hero__ltr i, .hero__ltr b { display: inline-block; font-style: normal; font-weight: inherit; }
+
+/* lapis dalam: masuk sekali, lalu bernapas terus */
+.hero__ltr i {
+  animation: ltrIn 1s var(--ease) both;
+  animation-delay: calc(var(--i) * 85ms);
+}
+.hero__ltr b {
+  animation: ltrFloat 4.5s ease-in-out infinite, ltrWeight 6.5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 260ms + 1.1s), calc(var(--i) * 320ms + 1.1s);
+}
+
+@keyframes ltrIn  { from { transform: translateY(.5em) rotate(7deg); opacity: 0 } }
+@keyframes ltrFloat { 50% { transform: translateY(-.05em) } }
+@keyframes ltrWeight {
+  0%, 100% { font-variation-settings: "wght" 800 }
+  50%      { font-variation-settings: "wght" 560 }
+}
+
+/* Animasi ketebalan bikin browser menggambar ulang huruf tiap frame.
+   Di huruf setinggi 250px itu mahal, jadi di mode ringan cuma disisain
+   gerakan naik-turunnya, yang murni transform dan gratis. */
+body.lite .hero__ltr b {
+  animation: ltrFloat 4.5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 260ms);
+}
+@keyframes bob { 50% { transform: translateY(-6px) } }
+
+.hero__bottom { display: grid; grid-template-columns: 1fr auto; gap: 24px 40px; align-items: end; }
+/* Pindah dari baris bawah ke tengah, jadi satu kesatuan sama namanya */
+.hero__role {
+  font-family: var(--font-mono); font-size: clamp(13px, 2vw, 22px);
+  font-weight: 500; margin-top: clamp(4px, 1vw, 12px);
+}
+.hero__role-pre { color: var(--muted); opacity: .5; }
+#roleText { color: var(--accent); }
+.caret { color: var(--accent); animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0 } }
+
+.hero__tagline { max-width: 46ch; color: var(--muted); font-size: clamp(14px, 1.5vw, 17px); }
+.hero__cta { display: flex; gap: 20px; flex-wrap: wrap; }
+
+.hero__scroll {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); z-index: 3;
+  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .35em; color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.hero__scroll i { display: block; width: 1px; height: 40px; background: linear-gradient(var(--accent), transparent); }
+
+/* tombol */
+.btn {
+  position: relative; display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 26px; border-radius: 100px; font-weight: 600; font-size: 14.5px;
+  border: 1px solid var(--line); overflow: hidden; transition: .4s var(--ease);
+}
+.btn span, .btn svg { position: relative; z-index: 2; transition: .4s var(--ease); }
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: var(--accent); transform: translateY(101%); transition: transform .45s var(--ease);
+}
+.btn:hover::before { transform: translateY(0); }
+.btn:hover { border-color: var(--accent); }
+.btn:hover span, .btn:hover svg { color: var(--ink); }
+.btn--solid { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+.btn--solid::before { background: var(--text); }
+.btn--solid:hover span, .btn--solid:hover svg { color: var(--bg); }
+.btn--solid:hover { border-color: var(--text); }
+.btn:hover svg { transform: translateX(4px); }
+
+/* ---------- 7. MARQUEE ---------- */
+.marquee {
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  padding: 16px 0; overflow: hidden; background: var(--surface);
+  display: flex;
+}
+.marquee__track { display: flex; gap: 40px; white-space: nowrap; animation: scrollx 30s linear infinite; padding-right: 40px; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@keyframes scrollx { to { transform: translateX(-50%) } }
+.marquee__item {
+  display: inline-flex; align-items: center; gap: 40px;
+  font-size: clamp(18px, 3vw, 34px); font-weight: 700; letter-spacing: -.02em; text-transform: uppercase;
+}
+.marquee__item b { color: var(--accent); font-weight: 700; }
+.marquee__item i { color: var(--accent); font-style: normal; font-size: .6em; }
+
+/* ---------- 8. SECTION UMUM ---------- */
+.section { padding: clamp(80px, 12vw, 160px) var(--pad); position: relative; }
+.section__head { margin-bottom: 56px; }
+.section__num {
+  display: inline-block; font-family: var(--font-mono); font-size: 12px;
+  color: var(--accent); letter-spacing: .2em; margin-bottom: 10px;
+}
+.section__title {
+  font-size: clamp(38px, 8vw, 96px); font-weight: 700; letter-spacing: -.04em; line-height: .95;
+}
+.section__title em {
+  font-style: normal; display: inline-block; margin-left: .3em; color: var(--accent);
+}
+.section__sub { margin-top: 14px; color: var(--muted); font-family: var(--font-mono); font-size: 13px; }
+
+/* reveal */
+.reveal { opacity: 0; transform: translateY(34px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  /* Huruf kinetiknya diam total — tetap kebaca, cuma gak gerak */
+  .hero__ltr, .hero__ltr i, .hero__ltr b { animation: none !important; transition: none; }
+  .hero__eyebrow i { animation: none; }
+}
+
+/* ---------- 9. ABOUT ---------- */
+/* max-width bikin lanyard nempel di sebelah teks, bukan ngambang jauh
+   di ujung kanan layar lebar (teksnya sendiri kekunci di 62ch) */
+.about__grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) 340px;
+  gap: clamp(28px, 4vw, 60px); align-items: start; max-width: 1120px;
+}
+.about__text p { font-size: clamp(15px, 1.7vw, 19px); color: var(--muted); margin-bottom: 22px; max-width: 62ch; }
+.about__text p:first-child { color: var(--text); font-size: clamp(18px, 2.2vw, 24px); font-weight: 500; line-height: 1.5; }
+.about__text b { color: var(--accent); font-weight: 600; }
+
+/* ----- LANYARD (tali physics + kartu ID) ----- */
+/* margin-top negatif: talinya nggantung dari atas section (sejajar judul),
+   biar kartunya mendarat di samping paragraf — bukan mlorot di bawahnya.
+   Kolom kanan di area itu kosong, jadi aman gak nabrak judul. */
+.lanyard {
+  position: relative; height: 545px; margin-top: -125px;
+  /* digeser pakai transform, bukan margin — biar lebar kotaknya gak berubah
+     (physics-nya baca clientWidth buat naruh titik tengah tali) */
+  transform: translateX(75px);
+  user-select: none; -webkit-user-select: none;
+}
+
+/* mask atas bikin kedua tali memudar di ujung — kesannya nyambung
+   ngelilit ke belakang leher, bukan kepotong mendadak */
+.lanyard__canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 42px);
+          mask-image: linear-gradient(180deg, transparent 0, #000 42px);
+}
+
+.lanyard__hint {
+  position: absolute; left: 0; right: 0; bottom: -6px; text-align: center;
+  font-family: var(--font-mono); font-size: 10.5px; color: var(--muted);
+  letter-spacing: .08em; opacity: .65; pointer-events: none;
+}
+
+.idcard {
+  position: absolute; top: 0; left: 0; width: 220px; height: 330px;
+  transform-origin: 50% 0; perspective: 1000px; z-index: 5;
+  touch-action: none; will-change: transform; cursor: grab;
+}
+.idcard:active { cursor: grabbing; }
+
+.idcard__clip {
+  position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+  width: 46px; height: 22px; border-radius: 6px; z-index: 7;
+  background: linear-gradient(180deg, #e2e6ec, #878d97);
+  box-shadow: 0 2px 6px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.7);
+}
+.idcard__clip::after {
+  content: ""; position: absolute; top: 7px; left: 50%; transform: translateX(-50%);
+  width: 22px; height: 5px; border-radius: 3px; background: rgba(0,0,0,.45);
+}
+
+.idcard__inner {
+  position: relative; width: 100%; height: 100%;
+  transform-style: preserve-3d; transition: transform .7s var(--ease);
+}
+.idcard.is-flipped .idcard__inner { transform: rotateY(180deg); }
+
+.idcard__face {
+  position: absolute; inset: 0; overflow: hidden;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: 16px; border: 1px solid var(--line); background: var(--bg-2);
+  box-shadow: 0 20px 44px -22px rgba(0,0,0,.85);
+  display: flex; flex-direction: column;
+}
+.idcard__back { transform: rotateY(180deg); padding: 26px 18px 16px; gap: 14px; }
+
+/* Layout kartu ID klasik: foto di blok atas, teks di panel bawah.
+   Teksnya gak numpuk di atas foto lagi — mukanya kelihatan utuh. */
+.idcard__front { position: relative; }
+
+.idcard__photo {
+  position: relative; flex: none; height: 205px; overflow: hidden;
+  display: grid; place-items: center; border-bottom: 1px solid var(--line);
+  background: linear-gradient(150deg,
+    color-mix(in srgb, var(--accent) 55%, transparent),
+    color-mix(in srgb, var(--accent-2) 55%, transparent));
+}
+.idcard__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* WAJIB: `display:block` di atas lebih kuat dari [hidden] bawaan browser.
+   Tanpa baris ini, foto yang gagal dimuat malah nampil sebagai ikon rusak
+   dan inisial cadangannya gak pernah kepakai. */
+.idcard__photo img[hidden] { display: none; }
+.idcard__initial { font-size: 76px; font-weight: 700; color: var(--ink); opacity: .8; letter-spacing: -.04em; }
+
+.idcard__info { padding: 10px 13px 2px; }
+.idcard__info b {
+  display: block; font-size: 13px; line-height: 1.2;
+  letter-spacing: .01em; text-transform: uppercase; color: var(--text);
+}
+.idcard__info span {
+  display: block; margin-top: 3px; font-family: var(--font-mono);
+  font-size: 8.5px; line-height: 1.3; color: var(--accent);
+  letter-spacing: .05em; text-transform: uppercase;
+}
+
+.idcard__foot { display: flex; align-items: center; gap: 10px; padding: 6px 13px 2px; }
+.idcard__barcode {
+  flex: 1; height: 16px;
+  background: repeating-linear-gradient(90deg, var(--text) 0 2px, transparent 2px 4px, var(--text) 4px 5px, transparent 5px 9px);
+  opacity: .5;
+}
+.idcard__no { font-family: var(--font-mono); font-size: 9px; color: var(--muted); letter-spacing: .1em; }
+
+.idcard__org {
+  margin-top: auto; padding: 0 13px 9px;
+  font-family: var(--font-mono); font-size: 7.5px;
+  letter-spacing: .18em; color: var(--muted); text-transform: uppercase;
+}
+
+.idcard__backttl { font-family: var(--font-mono); font-size: 10px; letter-spacing: .28em; color: var(--accent); }
+.idcard__rows { display: grid; gap: 9px; flex: 1; align-content: start; }
+.idcard__rows div { display: flex; flex-direction: column; gap: 1px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
+.idcard__rows i { font-family: var(--font-mono); font-style: normal; font-size: 9px; color: var(--muted); text-transform: uppercase; letter-spacing: .14em; }
+.idcard__rows span { font-size: 12px; word-break: break-all; }
+.idcard__code { font-family: var(--font-mono); font-size: 9.5px; color: var(--accent); opacity: .8; }
+
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 70px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
+.stat { background: var(--bg); padding: 28px 22px; transition: background .4s; }
+.stat:hover { background: var(--surface-2); }
+.stat b { display: block; font-size: clamp(30px, 4.4vw, 52px); font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+.stat b i { font-style: normal; color: var(--accent); }
+.stat span { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+
+/* ---------- 10. SKILLS ---------- */
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 34px; }
+.chip {
+  padding: 9px 18px; border: 1px solid var(--line); border-radius: 100px;
+  font-size: 13px; color: var(--muted); transition: .3s var(--ease); background: var(--surface);
+}
+.chip:hover { color: var(--text); transform: translateY(-2px); }
+.chip.is-active { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+
+.skillgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+.skill {
+  position: relative; padding: 22px; border: 1px solid var(--line); border-radius: var(--r-md);
+  background: var(--surface); overflow: hidden;
+  transition: transform .5s var(--ease), border-color .4s, opacity .4s, background .4s;
+}
+.skill.is-hidden { display: none; }
+.skill:hover { transform: translateY(-5px); border-color: var(--accent); background: var(--surface-2); }
+/* Tanpa bar persentase — yang dipajang buktinya, bukan angka self-rating.
+   Garis kiri tebal buat yang rutin dipakai, putus-putus buat yang lagi
+   dipelajari: beda status kebaca sekilas tanpa perlu angka. */
+.skill { border-left: 3px solid var(--line); }
+.skill.is-core { border-left-color: var(--accent); }
+.skill.is-learning { border-left-style: dashed; }
+
+.skill__top { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+.skill__name { font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: -.01em; flex: 1; }
+.skill__level {
+  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--muted); white-space: nowrap;
+}
+.skill.is-core .skill__level { color: var(--accent); }
+.skill__note { font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+
+/* ---------- 11. LAB ---------- */
+.lab__tabs { position: relative; display: inline-flex; gap: 4px; padding: 5px; border: 1px solid var(--line); border-radius: 100px; margin-bottom: 26px; background: var(--surface); }
+.lab__tab { position: relative; z-index: 2; padding: 10px 22px; border-radius: 100px; font-size: 13.5px; color: var(--muted); transition: color .3s; }
+.lab__tab.is-active { color: var(--ink); }
+.lab__tabbg { position: absolute; z-index: 1; top: 5px; bottom: 5px; left: 5px; background: var(--accent); border-radius: 100px; transition: transform .45s var(--ease), width .45s var(--ease); }
+
+.lab__panel { display: none; }
+.lab__panel.is-active { display: block; animation: fadeUp .5s var(--ease); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px) } }
+
+.editor { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.editor__side { border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--bg-2); display: flex; flex-direction: column; min-height: 460px; }
+.editor__bar { display: flex; align-items: center; gap: 12px; padding: 11px 15px; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); background: var(--surface); }
+.dots { display: flex; gap: 5px; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.dots i:first-child { background: #ff5f57; } .dots i:nth-child(2) { background: #febc2e; } .dots i:last-child { background: #28c840; }
+.editor__file { flex: 1; }
+.editor__file .live { color: var(--accent); font-style: normal; margin-left: 8px; animation: blink 1.6s infinite; }
+.editor__reset, .editor__ms { color: var(--muted); font-family: var(--font-mono); font-size: 12px; transition: color .3s; }
+.editor__reset:hover { color: var(--accent); }
+
+#codeInput {
+  flex: 1; width: 100%; padding: 18px; background: transparent; border: 0; resize: none;
+  font-family: var(--font-mono); font-size: 12.5px; line-height: 1.75; color: var(--text);
+  tab-size: 2; outline: none;
+}
+#preview { flex: 1; width: 100%; border: 0; background: #fff; }
+
+.editor__presets { display: flex; gap: 7px; flex-wrap: wrap; padding: 12px 15px; border-top: 1px solid var(--line); background: var(--surface); }
+.preset { padding: 6px 13px; border: 1px solid var(--line); border-radius: 100px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); transition: .3s var(--ease); }
+.preset:hover { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+
+/* mixer */
+.mixer { display: grid; grid-template-columns: 300px 1fr; gap: 18px; }
+.mixer__controls { display: grid; gap: 9px; align-content: start; }
+.toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 13px 17px; border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: var(--surface); font-size: 13.5px; transition: .3s var(--ease); width: 100%; text-align: left;
+}
+.toggle:hover { border-color: var(--accent); transform: translateX(4px); }
+.toggle i { width: 34px; height: 19px; border-radius: 100px; background: var(--line); position: relative; transition: background .3s; flex: none; }
+.toggle i::after { content: ""; position: absolute; top: 2.5px; left: 2.5px; width: 14px; height: 14px; border-radius: 50%; background: var(--text); transition: transform .3s var(--ease); }
+.toggle.is-on i { background: var(--accent); }
+.toggle.is-on i::after { transform: translateX(15px); background: var(--ink); }
+
+.mixer__stage { display: grid; grid-template-rows: 1fr auto; gap: 14px; border: 1px solid var(--line); border-radius: var(--r-md); padding: 30px; background: var(--bg-2); }
+.mixer__card {
+  --mx-radius: 4px; --mx-pad: 24px;
+  align-self: center; justify-self: center; width: min(420px, 100%);
+  padding: var(--mx-pad); border: 1px solid var(--line); border-radius: var(--mx-radius);
+  background: var(--surface); transition: all .5s var(--ease);
+}
+.mixer__card p { color: var(--muted); font-size: 14px; margin: 14px 0 18px; }
+.mixer__cardhead { display: flex; align-items: center; gap: 14px; }
+.mixer__ava { width: 46px; height: 46px; display: grid; place-items: center; border-radius: var(--mx-radius); background: var(--accent); color: var(--ink); font-weight: 700; transition: all .5s var(--ease); }
+.mixer__cardhead small { display: block; color: var(--muted); font-size: 11.5px; }
+.mixer__btn { padding: 11px 22px; border-radius: var(--mx-radius); background: var(--accent); color: var(--ink); font-weight: 600; font-size: 13.5px; transition: all .5s var(--ease); }
+
+.mixer__card.is-glass { background: rgba(255,255,255,.07); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-color: rgba(255,255,255,.18); }
+.mixer__card.is-round { --mx-radius: 24px; }
+.mixer__card.is-gradient { background: linear-gradient(140deg, color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent-2) 22%, transparent)); }
+.mixer__card.is-gradient .mixer__btn { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.mixer__card.is-shadow { box-shadow: 0 18px 40px -20px rgba(0,0,0,.55); }
+.mixer__card.is-float { animation: cardfloat 3.5s ease-in-out infinite; }
+@keyframes cardfloat { 50% { transform: translateY(-14px) } }
+.mixer__card.is-big { --mx-pad: 40px; font-size: 1.08em; }
+.mixer__card.is-outline { background: transparent; border-width: 2px; border-color: var(--accent); }
+
+.mixer__code { padding: 16px; border-radius: var(--r-sm); background: var(--bg); border: 1px solid var(--line); overflow-x: auto; }
+.mixer__code code { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); white-space: pre; line-height: 1.7; }
+.mixer__code .k { color: var(--accent); }
+
+/* ---------- 12. WORKS ---------- */
+.rail { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -ms-overflow-style: none; margin: 0 calc(var(--pad) * -1); padding: 10px var(--pad) 30px; scroll-snap-type: x mandatory; }
+.rail::-webkit-scrollbar { display: none; }
+.rail.is-drag { scroll-snap-type: none; }
+.rail__track { display: flex; gap: 18px; width: max-content; }
+
+.work {
+  position: relative; width: min(400px, 78vw); flex: none; scroll-snap-align: center;
+  border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px;
+  background: var(--surface); overflow: hidden; min-height: 400px;
+  display: flex; flex-direction: column; transition: border-color .4s, background .4s;
+  transform-style: preserve-3d;
+}
+.work:hover { border-color: var(--wc, var(--accent)); background: var(--surface-2); }
+.work__bg {
+  position: absolute; inset: 0; opacity: 0; transition: opacity .5s;
+  background: radial-gradient(700px circle at var(--mx,50%) var(--my,50%), color-mix(in srgb, var(--wc) 22%, transparent), transparent 45%);
+  pointer-events: none;
+}
+.work:hover .work__bg { opacity: 1; }
+.work__num { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: .2em; }
+.work__visual {
+  position: relative; height: 150px; margin: 20px 0 24px; border-radius: var(--r-sm);
+  background: linear-gradient(140deg, color-mix(in srgb, var(--wc) 30%, transparent), transparent);
+  border: 1px solid var(--line); overflow: hidden; display: grid; place-items: center;
+  transform: translateZ(30px);
+}
+.work__visual span { font-size: 54px; font-weight: 700; letter-spacing: -.05em; color: var(--wc); opacity: .32; transition: transform .6s var(--ease); }
+.work:hover .work__visual span { transform: scale(1.25) rotate(-6deg); }
+.work__visual::after {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(45deg, transparent 0 10px, color-mix(in srgb, var(--wc) 8%, transparent) 10px 11px);
+}
+.work__type { font-family: var(--font-mono); font-size: 11px; color: var(--wc); text-transform: uppercase; letter-spacing: .12em; }
+.work__title { font-size: 27px; font-weight: 700; letter-spacing: -.025em; margin: 6px 0 10px; transform: translateZ(20px); }
+.work__desc { color: var(--muted); font-size: 14px; flex: 1; }
+.work__tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 20px; }
+.work__tags span { padding: 5px 11px; border: 1px solid var(--line); border-radius: 100px; font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); }
+.work__go { display: flex; align-items: center; gap: 8px; margin-top: 20px; font-size: 13.5px; font-weight: 600; color: var(--wc); }
+.work__go svg { transition: transform .4s var(--ease); }
+.work:hover .work__go svg { transform: translateX(6px); }
+
+/* kartu "slot kosong" — sengaja beda: garis putus-putus, gak ngaku-ngaku isi */
+.work--ghost, .work--empty { --wc: var(--muted); border-style: dashed; background: transparent; }
+.work--ghost:hover, .work--empty:hover { border-color: var(--accent); background: var(--surface); }
+.work--ghost .work__visual, .work--empty .work__visual { background: transparent; border-style: dashed; }
+.work--ghost .work__visual::after, .work--empty .work__visual::after { display: none; }
+.work--ghost .work__visual span, .work--empty .work__visual span { color: var(--muted); opacity: .45; }
+.work--ghost .work__go, .work--empty .work__go { color: var(--accent); }
+
+/* Studi kasus di kartu karya: masalah → yang dibangun → keputusan → hasil */
+.case { margin: 16px 0 4px; display: grid; gap: 11px; }
+.case__row dt {
+  font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--wc, var(--accent)); margin-bottom: 3px;
+}
+.case__row dd { font-size: 13.5px; line-height: 1.55; color: var(--text); }
+
+.work__links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: auto; padding-top: 18px; }
+.work__links .work__go { margin-top: 0; }
+.work__go--alt { color: var(--muted); }
+.work__go--alt:hover { color: var(--wc, var(--accent)); }
+
+.works__more { margin-top: 26px; font-size: 14px; color: var(--muted); }
+.works__more a { color: var(--accent); border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+
+.contact__actions { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-top: 34px; }
+
+.rail__nav { display: flex; align-items: center; gap: 18px; margin-top: 10px; }
+.railbtn { width: 46px; height: 46px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; transition: .3s var(--ease); }
+.railbtn:hover { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+.rail__line { flex: 1; height: 1px; background: var(--line); position: relative; }
+.rail__line i { position: absolute; top: -1px; left: 0; height: 3px; width: 20%; background: var(--accent); transition: transform .2s linear; }
+
+/* ---------- 13. GUESTBOOK ---------- */
+.gb__form { display: flex; gap: 15px; flex-wrap: wrap; }
+.gb__form input {
+  padding: 15px 20px; border: 1px solid var(--line); border-radius: 100px;
+  background: var(--surface); outline: none; transition: .3s; font-size: 14px;
+}
+.gb__form input:focus { border-color: var(--accent); background: var(--surface-2); }
+#gbName { width: 190px; }
+#gbMsg { flex: 1; min-width: 240px; }
+.gb__note { margin-top: 12px; font-family: var(--font-mono); font-size: 11px; color: var(--muted); opacity: .7; }
+/* Kolom jebakan bot — dibuang dari layar tanpa display:none, karena
+   sebagian bot sengaja ngelewatin kolom yang di-display:none. */
+.gb__trap {
+  position: absolute; left: -9999px; top: 0;
+  width: 1px; height: 1px; opacity: 0; pointer-events: none;
+}
+
+.gb__wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin-top: 36px; }
+.note {
+  position: relative; padding: 22px 20px 18px; border-radius: 4px; min-height: 175px;
+  background: var(--surface-2); border: 1px solid var(--line);
+  display: flex; flex-direction: column; transition: transform .4s var(--ease), box-shadow .4s;
+  animation: notein .5s var(--ease) both;
+}
+@keyframes notein { from { opacity: 0; transform: scale(.9) rotate(0) } }
+.note:hover { transform: rotate(0deg) scale(1.04) !important; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); z-index: 2; }
+.note::before { content: ""; position: absolute; top: -7px; left: 50%; transform: translateX(-50%); width: 44px; height: 14px; background: color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 2px; }
+.note__msg { flex: 1; font-size: 14.5px; line-height: 1.55; word-break: break-word; }
+.note__foot { display: flex; align-items: center; gap: 9px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.note__ava { width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--ink); display: grid; place-items: center; font-size: 11.5px; font-weight: 700; flex: none; }
+.note__name { font-size: 13px; font-weight: 600; }
+.note__time { margin-left: auto; font-family: var(--font-mono); font-size: 10px; color: var(--muted); }
+.note__del { position: absolute; top: 8px; right: 10px; font-size: 13px; color: var(--muted); opacity: 0; transition: .3s; }
+.note:hover .note__del { opacity: .7; }
+.note__del:hover { color: var(--accent); opacity: 1 !important; }
+
+/* ---------- 14. CONTACT ---------- */
+.contact { text-align: center; }
+.contact__inner { display: flex; flex-direction: column; align-items: center; }
+.contact__big { font-size: clamp(40px, 11vw, 150px); font-weight: 700; letter-spacing: -.05em; line-height: .9; margin: 12px 0 44px; }
+.contact__big span { display: block; }
+.contact__big .outline { color: var(--accent); }
+
+.mail {
+  position: relative; padding: 22px 46px; border: 1px solid var(--line); border-radius: 100px;
+  font-family: var(--font-mono); font-size: clamp(14px, 2.4vw, 24px); overflow: hidden;
+  transition: .4s var(--ease); background: var(--surface);
+}
+.mail i { display: block; font-style: normal; font-size: 10.5px; color: var(--muted); letter-spacing: .2em; text-transform: uppercase; margin-top: 6px; }
+.mail:hover { background: var(--accent); color: var(--ink); border-color: var(--accent); transform: scale(1.03); }
+.mail:hover i { color: var(--ink); opacity: .7; }
+
+.socials { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; margin-top: 40px; }
+.social {
+  display: flex; flex-direction: column; gap: 3px; padding: 16px 26px;
+  border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface);
+  transition: .4s var(--ease); text-align: left;
+}
+.social:hover { transform: translateY(-6px); border-color: var(--accent); background: var(--surface-2); }
+.social b { font-size: 14px; }
+.social span { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+/* ---------- 15. FOOTER ---------- */
+.footer {
+  display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+  padding: 30px var(--pad); border-top: 1px solid var(--line);
+  font-family: var(--font-mono); font-size: 11.5px; color: var(--muted);
+}
+.footer b { color: var(--text); }
+kbd { padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); font-size: 10.5px; }
+
+/* ---------- 16. TERMINAL ---------- */
+.term {
+  position: fixed; inset: 0; z-index: 9500; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;
+}
+.term.is-open { opacity: 1; visibility: visible; }
+.term__win {
+  width: min(720px, 92vw); height: min(460px, 76vh);
+  background: color-mix(in srgb, var(--bg-2) 96%, transparent);
+  border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+  display: flex; flex-direction: column;
+  box-shadow: 0 40px 100px -30px rgba(0,0,0,.9);
+  transform: scale(.94) translateY(12px); transition: transform .35s var(--ease);
+}
+.term.is-open .term__win { transform: none; }
+.term__bar { display: flex; align-items: center; gap: 12px; padding: 11px 15px; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+.term__bar span:nth-child(2) { flex: 1; }
+.term__bar button { color: var(--muted); }
+.term__bar button:hover { color: var(--accent); }
+.term__body { flex: 1; overflow-y: auto; padding: 16px 18px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.75; }
+.term__body p { white-space: pre-wrap; word-break: break-word; }
+.term__body .ok { color: var(--accent); }
+.term__body .dim { color: var(--muted); }
+.term__body .err { color: #ff5f57; }
+.term__body .cmd { color: var(--text); }
+.term__input { display: flex; align-items: center; gap: 9px; padding: 12px 18px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 12.5px; }
+.term__ps1 { color: var(--accent); white-space: nowrap; }
+#termInput { flex: 1; background: transparent; border: 0; outline: none; }
+
+/* ---------- 17. TOAST ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 34px; transform: translate(-50%, 130%);
+  z-index: 9600; padding: 13px 26px; border-radius: 100px;
+  background: var(--accent); color: var(--ink); font-size: 13.5px; font-weight: 600;
+  transition: transform .5s var(--ease); box-shadow: 0 16px 40px -14px rgba(0,0,0,.7);
+}
+.toast.is-show { transform: translate(-50%, 0); }
+
+/* ---------- 17b. MODE RINGAN ----------
+   Matiin efek yang bikin GPU kerja keras. Jauh lebih pendek dari sebelumnya
+   karena blob, scanline, dan blur backdrop udah dibuang dari desainnya —
+   yang tersisa cuma grain sama glow-ikut-kursor di kartu karya. */
+body.lite .grain,
+body.lite .work__bg { display: none; }
+body.lite .idcard__face { box-shadow: none; }
+
+/* satu-satunya blur yang masih ada itu demo di Style Mixer */
+body.lite .mixer__card.is-glass {
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  background: var(--surface-2);
+}
+
+body.lite .note:hover,
+body.lite .mixer__card.is-shadow { box-shadow: none; }
+body.lite .hero__badge .dot { animation: none; }
+
+/* ---------- 18. EASTER EGG ---------- */
+body.party { animation: party 1.4s linear infinite; }
+@keyframes party { 0%{filter:hue-rotate(0)} 100%{filter:hue-rotate(360deg)} }
+
+/* ---------- 19. RESPONSIVE ---------- */
+@media (max-width: 1080px) {
+  .about__grid { grid-template-columns: 1fr; }
+  /* 1 kolom: lanyard pindah ke bawah teks, jadi margin negatifnya dibatalin */
+  /* 1 kolom: lanyard di tengah, jadi gesernya dibatalin */
+  .lanyard { margin-top: 24px; height: 560px; transform: none; }
+  .mixer { grid-template-columns: 1fr; }
+  .editor { grid-template-columns: 1fr; }
+  .editor__side { min-height: 340px; }
+}
+
+@media (max-width: 860px) {
+  .nav__links {
+    position: fixed; inset: 0 0 auto; top: 0; padding: 90px var(--pad) 34px;
+    flex-direction: column; gap: 4px; margin: 0;
+    background: color-mix(in srgb, var(--bg) 96%, transparent);
+    border-bottom: 1px solid var(--line);
+    transform: translateY(-104%); transition: transform .5s var(--ease); z-index: -1;
+  }
+  .nav__links.is-open { transform: none; }
+  .nav__link { font-size: 22px; padding: 12px 0; }
+  .nav__pill { display: none; }
+  .burger { display: block; }
+  .palette { display: none; }
+  .nav__tools { margin-left: auto; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .lanyard { height: 545px; margin-top: 16px; }
+  .hero__center { gap: 8px; padding: 8px 0; }
+  .hero__scroll { display: none; }
+  .hero__bottom { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .stats { grid-template-columns: 1fr; }
+  .gb__wall { grid-template-columns: 1fr 1fr; }
+  .note { min-height: 150px; padding: 18px 14px 14px; }
+  .note__msg { font-size: 13px; }
+  .footer { justify-content: center; text-align: center; }
+  .footer__hint { display: none; }
+  .mixer__stage { padding: 16px; }
+}

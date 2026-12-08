@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="id" data-theme="forest">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>About &amp; Experience — Muhammad Rafie (rafie.dev)</title>
+<meta name="description" content="Tentang Muhammad Rafie Safaraz Barus — Engineering Experience, 2D Verlet Access Card, dan Development Arsenal." />
+<meta name="theme-color" content="#1a3c2f" />
+<link rel="canonical" href="https://rafie-dev.vercel.app/about" />
+
+<script>
+(function (r) {
+  try {
+    var t = localStorage.getItem("theme_v3");
+    if (/^(forest|obsidian|midnight)$/.test(t)) r.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231a3c2f'/><text x='50' y='71' font-family='Georgia,serif' font-size='64' font-style='italic' fill='%23E8DCC4' text-anchor='middle'>R</text></svg>" />
+</head>
+<body>
+
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__orb"></div>
+</div>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<header class="top-bar top-bar--transparent" id="nav">
+  <div class="nav-pill">
+    <a href="index.html" class="nav-pill__brand" aria-label="rafie.dev beranda">
+      <span class="nav-pill__mark">R</span>
+      <span class="nav-pill__name">rafie<i>.dev</i></span>
+    </a>
+
+    <span class="nav-pill__sep" aria-hidden="true"></span>
+
+    <nav class="nav-pill__links" aria-label="Navigasi utama">
+      <a href="index.html" class="nav-pill__link">Home</a>
+      <a href="about.html" class="nav-pill__link is-active">About</a>
+      <a href="projects.html" class="nav-pill__link">Projects</a>
+      <div class="nav-more">
+        <button type="button" class="nav-pill__link nav-pill__morebtn" id="moreBtn" aria-expanded="false" aria-controls="morePopover">
+          <span>More</span>
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg>
+        </button>
+        <div class="more-menu" id="morePopover" role="menu" hidden>
+          <a href="uses.html" class="more-menu__item" role="menuitem">
+            <strong>Uses &amp; Arsenal</strong>
+            <span>Stack AI/ML, Mobile &amp; daily setup</span>
+          </a>
+          <a href="guestbook.html" class="more-menu__item" role="menuitem">
+            <strong>Guestbook Wall</strong>
+            <span>Tinggalkan jejak atau pesan singkat</span>
+          </a>
+          <button type="button" class="more-menu__item" id="openLlmsBtn" role="menuitem">
+            <strong>Developer Summary (llms.txt)</strong>
+            <span>Ringkasan terstruktur untuk engineer &amp; AI</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <span class="nav-pill__sep" aria-hidden="true"></span>
+
+    <div class="nav-pill__tools">
+      <div class="dot-matrix-toggle" id="palette" role="group" aria-label="Pilih tema warna Dot Matrix">
+        <button type="button" class="dm-btn is-active" data-theme-set="forest"
+          style="--dm-bg:#1a3c2f; --dm-dot:#E8DCC4"
+          title="Forest Mist (#1a3c2f → #E8DCC4)" aria-label="Tema Forest Mist">
+          <span class="dm-grid" aria-hidden="true">
+            <i></i><i class="on"></i><i></i>
+            <i class="on"></i><i class="on"></i><i class="on"></i>
+            <i></i><i class="on"></i><i></i>
+          </span>
+        </button>
+        <button type="button" class="dm-btn" data-theme-set="obsidian"
+          style="--dm-bg:#141210; --dm-dot:#D4B483"
+          title="Obsidian &amp; Champagne" aria-label="Tema Obsidian Champagne">
+          <span class="dm-grid" aria-hidden="true">
+            <i class="on"></i><i class="on"></i><i class="on"></i>
+            <i class="on"></i><i></i><i class="on"></i>
+            <i class="on"></i><i class="on"></i><i class="on"></i>
+          </span>
+        </button>
+        <button type="button" class="dm-btn" data-theme-set="midnight"
+          style="--dm-bg:#0E121B; --dm-dot:#8FB3E8"
+          title="Midnight &amp; Platinum" aria-label="Tema Midnight Platinum">
+          <span class="dm-grid" aria-hidden="true">
+            <i class="on"></i><i></i><i class="on"></i>
+            <i></i><i class="on"></i><i></i>
+            <i class="on"></i><i></i><i class="on"></i>
+          </span>
+        </button>
+      </div>
+
+      <button type="button" class="cmd-btn" id="cmdTrigger" title="Buka Command Palette (Ctrl+K)" aria-label="Buka Command Palette">
+        <span>⌘K</span>
+      </button>
+
+      <button type="button" class="nav-burger" id="navBurger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobileNavMenu">
+        <span class="nav-burger__lines" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobileNavMenu" aria-label="Navigasi seluler" hidden>
+    <div class="mobile-nav__head">
+      <span class="mobile-nav__brand"><span class="nav-pill__mark" aria-hidden="true">R</span> rafie<i>.dev</i></span>
+      <div class="dot-matrix-toggle mobile-nav__themes" role="group" aria-label="Pilih tema warna">
+        <button type="button" class="dm-btn is-active" data-theme-set="forest" style="--dm-bg:#1a3c2f; --dm-dot:#E8DCC4" aria-label="Tema Forest Mist"><span class="dm-grid" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i></span></button>
+        <button type="button" class="dm-btn" data-theme-set="obsidian" style="--dm-bg:#141210; --dm-dot:#D4B483" aria-label="Tema Obsidian Champagne"><span class="dm-grid" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></button>
+        <button type="button" class="dm-btn" data-theme-set="midnight" style="--dm-bg:#0E121B; --dm-dot:#8FB3E8" aria-label="Tema Midnight Platinum"><span class="dm-grid" aria-hidden="true"><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i class="on"></i></span></button>
+      </div>
+    </div>
+    <div class="mobile-nav__grid">
+      <a href="index.html" class="mobile-nav__link">Home</a>
+      <a href="about.html" class="mobile-nav__link is-active">About</a>
+      <a href="projects.html" class="mobile-nav__link">Projects</a>
+      <a href="about.html#experience" class="mobile-nav__link">Experience</a>
+      <a href="uses.html" class="mobile-nav__link">Uses &amp; Arsenal</a>
+      <a href="guestbook.html" class="mobile-nav__link">Guestbook</a>
+    </div>
+    <div class="mobile-nav__actions">
+      <button type="button" class="mobile-nav__action" data-mobile-cmd>Summary · ⌘K</button>
+    </div>
+  </nav>
+</header>
+
+<main id="mainContent">
+
+<section class="page-banner">
+  <div class="hero__grain" aria-hidden="true"></div>
+  <div class="hero__mist" aria-hidden="true">
+    <div class="hero__mist-purple"></div>
+    <div class="hero__mist-cloud hero__mist-cloud--1"></div>
+    <div class="hero__mist-cloud hero__mist-cloud--2"></div>
+    <div class="hero__mist-cloud hero__mist-cloud--3"></div>
+    <div class="hero__mist-cloud hero__mist-cloud--4"></div>
+    <div class="hero__mist-base"></div>
+  </div>
+
+  <div class="container page-banner__inner">
+    <a href="index.html" class="page-hero__back">← Back to Home</a>
+    <h1 class="section-title" data-decrypt>Behind the <em>Code</em></h1>
+    <p class="section-sub">
+      Cerita singkat, kartu akses interaktif, dan perjalanan rekayasa AI gw di ITS.
+    </p>
+  </div>
+</section>
+
+<section class="page-hero page-hero--overlap">
+  <div class="container">
+    <article class="bento-card bento-card--lanyard specular-card">
+      <div class="bento-card__copy">
+        <div class="bento-card__header">
+          <h2 class="section-title">I'm Rafie, an <em>AI &amp; Software Engineer</em></h2>
+        </div>
+
+        <div class="about-prose" id="aboutText"></div>
+
+        <div class="about-highlights">
+          <div class="about-stat">
+            <strong>Rekayasa Kecerdasan Artifisial (RKA)</strong>
+            <span>Institut Teknologi Sepuluh Nopember (ITS), Surabaya</span>
+          </div>
+          <div class="about-stat">
+            <strong>Applied AI, Computer Vision &amp; Software Systems</strong>
+            <span>Signal processing, deep learning, native Android &amp; full-stack web</span>
+          </div>
+        </div>
+
+        <div class="bento-card__actions">
+          <button type="button" class="btn btn--bevel" id="flipCardBtn">Balik Kartu Akses ↻</button>
+          <a href="#experience" class="btn btn--glass">Experience Timeline ↓</a>
+        </div>
+      </div>
+
+      <aside class="lanyard" id="lanyard">
+        <canvas class="lanyard__canvas" id="strapCanvas" aria-hidden="true"></canvas>
+
+        <div class="idcard" id="idcard" role="button" tabindex="0"
+             aria-label="Kartu identitas interaktif — tarik untuk ayun, klik atau tekan Enter untuk membalik">
+          <span class="idcard__clip" aria-hidden="true"></span>
+          <div class="idcard__inner" id="idcardInner">
+
+            <div class="idcard__face idcard__front">
+              <div class="idcard__top">
+                <span class="idcard__org" id="idOrg">AI ENG · ITS</span>
+                <span class="idcard__no" id="idNo">ID·2026</span>
+              </div>
+              <div class="idcard__photo">
+                <img id="idPhoto" src="assets/foto.jpg" alt="Potret Muhammad Rafie Safaraz Barus" width="96" height="96" />
+              </div>
+              <div class="idcard__info">
+                <b id="idName">RAFIE</b>
+                <span id="idRole">AI &amp; Software Developer</span>
+              </div>
+              <div class="idcard__foot">
+                <span class="idcard__hint">Klik untuk balik →</span>
+              </div>
+            </div>
+
+            <div class="idcard__face idcard__back">
+              <b class="idcard__backttl">KARTU AKSES · CLEARANCE</b>
+              <div class="idcard__rows">
+                <div><i>Status</i><span id="metaStatus">Available</span></div>
+                <div><i>Basis</i><span id="metaLoc">Surabaya, ID</span></div>
+                <div><i>Kampus</i><span id="metaCampus">ITS</span></div>
+                <div><i>Kontak</i><span id="idEmail">rafiesafar13@gmail.com</span></div>
+              </div>
+              <code class="idcard__code">github.com/reayf · ITS</code>
+            </div>
+
+          </div>
+        </div>
+      </aside>
+    </article>
+  </div>
+</section>
+
+<section class="section experience band--forest" id="experience">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <div class="section-head__titlebox">
+        <h2 class="section-title" data-decrypt>Engineering <em>Experience</em></h2>
+        <p class="section-sub">
+          Riset terapan, arsitektur sistem terdistribusi, dan perjalanan rekayasa AI di ITS.
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline" id="experienceTimeline"></div>
+  </div>
+</section>
+
+<section class="section" id="arsenal">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-head__titlebox">
+        <h2 class="section-title" data-decrypt>My Development <em>Arsenal</em></h2>
+        <p class="section-sub">
+          Teknologi yang gw gunakan untuk memproses sinyal, melatih model, dan membangun antarmuka web.
+        </p>
+      </div>
+      <a href="uses.html" class="btn btn--glass">Detail Setup &amp; Uses →</a>
+    </div>
+
+    <article class="bento-card specular-card">
+      <div class="arsenal-groups" id="arsenalGrid"></div>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer band--forest band--no-bottom">
+  <div class="container footer__inner">
+    <div class="footer__left">
+      <span>© <span id="year">2026</span> <strong>Muhammad Rafie Safaraz Barus</strong></span>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <span>Surabaya, Indonesia</span>
+    </div>
+    <div class="footer__right">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="uses.html">Uses</a>
+      <a href="guestbook.html">Guestbook</a>
+      <button type="button" class="footer__linkbtn" id="footerLlmsBtn">llms.txt</button>
+    </div>
+  </div>
+</footer>
+
+<dialog class="modal" id="cmdDialog" closedby="any" aria-labelledby="cmdDialogTitle">
+  <div class="modal__box modal__box--cmd specular-card">
+    <div class="modal__head">
+      <div>
+        <span class="modal__type">Quick Navigation &amp; Specs</span>
+        <h3 class="modal__title" id="cmdDialogTitle">Command <em>Palette</em></h3>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="modal__close" aria-label="Tutup Command Palette">✕</button>
+      </form>
+    </div>
+    <div class="modal__body">
+      <div class="cmd-grid">
+        <a href="index.html" class="cmd-item"><strong>Kembali ke Home</strong><span>Forest Mist Hero &amp; Preview Hub</span></a>
+        <a href="projects.html" class="cmd-item"><strong>Buka Projects (6)</strong><span>6 repositori pilihan dari GitHub @reayf</span></a>
+        <a href="uses.html" class="cmd-item"><strong>Buka Uses &amp; Arsenal</strong><span>Stack AI/ML, Mobile, &amp; daily setup</span></a>
+        <a href="guestbook.html" class="cmd-item"><strong>Buka Guestbook</strong><span>Tulis pesan di dinding pengunjung</span></a>
+      </div>
+      <div class="llms-box">
+        <div class="llms-box__head">
+          <strong>Developer &amp; AI Agent Profile (<code>/llms.txt</code>)</strong>
+          <button type="button" class="btn btn--ghost" id="copyLlmsBtn">Salin Markdown</button>
+        </div>
+        <pre class="llms-box__pre" id="llmsContent"></pre>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

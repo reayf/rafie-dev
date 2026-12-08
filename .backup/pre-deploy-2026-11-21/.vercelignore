@@ -1,0 +1,17 @@
+# artwork sumber (5 MB) — situsnya cuma butuh assets/lanyard-strap.jpg
+assets/LANYARD FULL.pdf
+
+# cadangan, setelan lokal & konfigurasi agent
+.backup
+.claude
+.agent
+.agents
+.playwright-mcp
+.env.local
+PRODUCT.md
+DESIGN.md
+
+# file kerja
+*.psd
+*.ai
+*.zip

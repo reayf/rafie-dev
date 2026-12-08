@@ -1,0 +1,9 @@
+# File sumber yang gak dibutuhin website pas jalan.
+# Tekstur strap dipakai dari assets/lanyard-strap.jpg (hasil render PDF ini),
+# jadi PDF aslinya gak perlu ikut ke-upload — 5 MB dan bakal bisa diakses publik.
+assets/LANYARD FULL.pdf
+
+# file kerja / cadangan
+*.psd
+*.ai
+*.zip

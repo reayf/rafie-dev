@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="id" data-theme="forest">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Muhammad Rafie — AI Engineering &amp; Software Developer (ITS)</title>
+<meta name="description" content="Portofolio Muhammad Rafie Safaraz Barus — Mahasiswa Rekayasa Kecerdasan Artifisial ITS Surabaya. Machine Learning, Computer Vision, Aplikasi Mobile &amp; Web." />
+<meta name="author" content="Muhammad Rafie Safaraz Barus" />
+<meta name="theme-color" content="#1a3c2f" />
+<link rel="canonical" href="https://rafie-dev.vercel.app/" />
+
+<script>
+(function (r) {
+  try {
+    var t = localStorage.getItem("theme_v3");
+    if (t === "midnight") { t = "playful"; localStorage.setItem("theme_v3", t); }
+    if (/^(forest|obsidian|playful)$/.test(t)) r.setAttribute("data-theme", t);
+  } catch (e) {}
+})(document.documentElement);
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231a3c2f'/><text x='50' y='71' font-family='Georgia,serif' font-size='64' font-style='italic' fill='%23E8DCC4' text-anchor='middle'>R</text></svg>" />
+</head>
+<body>
+
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__orb"></div>
+</div>
+
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<!-- ============ MINIMALIST TRANSPARENT NAVBAR + 3-THEME DOT MATRIX TOGGLE ============ -->
+<header class="top-bar top-bar--transparent" id="nav">
+  <div class="nav-pill">
+    <a href="index.html" class="nav-pill__brand" aria-label="rafie.dev beranda">
+      <span class="nav-pill__mark" id="navMark">R</span>
+      <span class="nav-pill__name">rafie<i>.dev</i></span>
+    </a>
+
+    <span class="nav-pill__sep" aria-hidden="true"></span>
+
+    <nav class="nav-pill__links" aria-label="Navigasi utama">
+      <a href="index.html" class="nav-pill__link is-active">Home</a>
+      <a href="about.html" class="nav-pill__link">About</a>
+      <a href="projects.html" class="nav-pill__link">Projects</a>
+      <div class="nav-more">
+        <button type="button" class="nav-pill__link nav-pill__morebtn" id="moreBtn" aria-expanded="false" aria-controls="morePopover">
+          <span>More</span>
+          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5"/></svg>
+        </button>
+        <div class="more-menu" id="morePopover" role="menu" hidden>
+          <a href="#experience" class="more-menu__item" role="menuitem">
+            <strong>Experience Timeline</strong>
+            <span>Perjalanan riset AI, CV &amp; sistem di ITS</span>
+          </a>
+          <a href="uses.html" class="more-menu__item" role="menuitem">
+            <strong>Uses &amp; Arsenal</strong>
+            <span>Stack AI/ML, Mobile &amp; daily setup</span>
+          </a>
+          <a href="guestbook.html" class="more-menu__item" role="menuitem">
+            <strong>Guestbook Wall</strong>
+            <span>Tinggalkan jejak atau pesan singkat</span>
+          </a>
+          <button type="button" class="more-menu__item" id="openLlmsBtn" role="menuitem">
+            <strong>Developer Summary (llms.txt)</strong>
+            <span>Ringkasan terstruktur untuk engineer &amp; AI</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <span class="nav-pill__sep" aria-hidden="true"></span>
+
+    <div class="nav-pill__tools">
+      <!-- 3-Theme DOT MATRIX Toggle (Light, Dark, Playful) -->
+      <div class="dot-matrix-toggle" id="palette" role="group" aria-label="Pilih tema tampilan (Light, Dark, Playful)">
+        <button type="button" class="dm-btn is-active" data-theme-set="forest"
+          style="--dm-bg:#1a3c2f; --dm-dot:#E8DCC4"
+          title="Light — Forest Mist" aria-label="Tema Light (Forest Mist)">
+          <span class="dm-grid" aria-hidden="true">
+            <i></i><i class="on"></i><i></i>
+            <i class="on"></i><i class="on"></i><i class="on"></i>
+            <i></i><i class="on"></i><i></i>
+          </span>
+        </button>
+        <button type="button" class="dm-btn" data-theme-set="obsidian"
+          style="--dm-bg:#141210; --dm-dot:#D4B483"
+          title="Dark — Obsidian &amp; Champagne" aria-label="Tema Dark (Obsidian &amp; Champagne)">
+          <span class="dm-grid" aria-hidden="true">
+            <i class="on"></i><i class="on"></i><i class="on"></i>
+            <i class="on"></i><i></i><i class="on"></i>
+            <i class="on"></i><i class="on"></i><i class="on"></i>
+          </span>
+        </button>
+        <button type="button" class="dm-btn" data-theme-set="playful"
+          style="--dm-bg:#FACC15; --dm-dot:#111111"
+          title="Playful — Neobrutalism" aria-label="Tema Playful (Neobrutalism)">
+          <span class="dm-grid" aria-hidden="true">
+            <i class="on"></i><i></i><i class="on"></i>
+            <i></i><i></i><i></i>
+            <i class="on"></i><i class="on"></i><i class="on"></i>
+          </span>
+        </button>
+      </div>
+
+      <button type="button" class="cmd-btn" id="cmdTrigger" title="Buka Command Palette (Ctrl+K)" aria-label="Buka Command Palette">
+        <span>⌘K</span>
+      </button>
+
+      <button type="button" class="nav-burger" id="navBurger" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobileNavMenu">
+        <span class="nav-burger__lines" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobileNavMenu" aria-label="Navigasi seluler" hidden>
+    <div class="mobile-nav__head">
+      <span class="mobile-nav__brand"><span class="nav-pill__mark" aria-hidden="true">R</span> rafie<i>.dev</i></span>
+      <div class="dot-matrix-toggle mobile-nav__themes" role="group" aria-label="Pilih tema tampilan (Light, Dark, Playful)">
+        <button type="button" class="dm-btn is-active" data-theme-set="forest" style="--dm-bg:#1a3c2f; --dm-dot:#E8DCC4" title="Light — Forest Mist" aria-label="Tema Light (Forest Mist)"><span class="dm-grid" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i></span></button>
+        <button type="button" class="dm-btn" data-theme-set="obsidian" style="--dm-bg:#141210; --dm-dot:#D4B483" title="Dark — Obsidian &amp; Champagne" aria-label="Tema Dark (Obsidian &amp; Champagne)"><span class="dm-grid" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></button>
+        <button type="button" class="dm-btn" data-theme-set="playful" style="--dm-bg:#FACC15; --dm-dot:#111111" title="Playful — Neobrutalism" aria-label="Tema Playful (Neobrutalism)"><span class="dm-grid" aria-hidden="true"><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i></span></button>
+      </div>
+    </div>
+    <div class="mobile-nav__grid">
+      <a href="index.html" class="mobile-nav__link is-active">Home</a>
+      <a href="about.html" class="mobile-nav__link">About</a>
+      <a href="projects.html" class="mobile-nav__link">Projects</a>
+      <a href="#experience" class="mobile-nav__link">Experience</a>
+      <a href="uses.html" class="mobile-nav__link">Uses &amp; Arsenal</a>
+      <a href="guestbook.html" class="mobile-nav__link">Guestbook</a>
+    </div>
+    <div class="mobile-nav__actions">
+      <button type="button" class="mobile-nav__action" data-mobile-cmd>Summary · ⌘K</button>
+    </div>
+  </nav>
+</header>
+
+<main id="mainContent">
+
+<!-- ============ CALM MINIMALIST FOREST-TO-SAND MIST HERO + ELECTRIC PURPLE ACCENT ============ -->
+<section class="hero" id="hero">
+  <!-- Visual Effect 1: Subtle Film Grain / Noise Texture Overlay (z-index: 1) -->
+  <div class="hero__grain" aria-hidden="true"></div>
+
+  <!-- Visual Effect 2: Layered Cloudy Fog / Mist + Soft Electric Purple Ambient Glow (z-index: 2) -->
+  <div class="hero__mist" aria-hidden="true">
+    <div class="hero__mist-purple"></div>
+    <div class="hero__mist-cloud hero__mist-cloud--1"></div>
+    <div class="hero__mist-cloud hero__mist-cloud--2"></div>
+    <div class="hero__mist-cloud hero__mist-cloud--3"></div>
+    <div class="hero__mist-cloud hero__mist-cloud--4"></div>
+    <div class="hero__mist-base"></div>
+  </div>
+
+  <!-- Centered Calm Content (z-index: 5) -->
+  <div class="container">
+    <div class="hero__center">
+      <div class="hero-badge">
+        <span class="hero-badge__dot" aria-hidden="true"></span>
+        <span id="statusText">Muhammad Rafie · AI Engineering ITS</span>
+      </div>
+
+      <div class="nb-sticker-row" aria-label="Stiker interaktif mode Playful">
+        <button type="button" class="nb-sticker nb-sticker--yellow" data-sticker="hero" hidden>
+          <span>⚡ 100% Zero Template</span>
+        </button>
+        <button type="button" class="nb-sticker nb-sticker--cyan" data-sticker="coffee" hidden>
+          <span>☕ Ditenagai Kopi &amp; Jurnal</span>
+        </button>
+      </div>
+
+      <!-- Headline + 2 Asymmetric Floating Circular Electric Purple Icon Badges -->
+      <div class="hero__headline-wrap">
+        <span class="hero-float-badge hero-float-badge--left" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.9 5.3L19 10.2l-5.1 1.9L12 17.4l-1.9-5.3L5 10.2l5.1-1.9L12 3z"/>
+            <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/>
+          </svg>
+        </span>
+
+        <h1 class="hero__title">
+          Intelligent systems &amp; <em>tactile web.</em>
+        </h1>
+
+        <span class="hero-float-badge hero-float-badge--right" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 20 9 4 6 12 2 12"/>
+          </svg>
+        </span>
+      </div>
+
+      <p class="hero__subline" id="heroSubline">
+        Mahasiswa Rekayasa Kecerdasan Artifisial ITS — membangun sistem AI, computer vision, aplikasi mobile &amp; web.
+      </p>
+
+      <div class="hero__actions">
+        <span class="hero__cta-glow" aria-hidden="true"></span>
+        <a href="#works" class="btn btn--hero-primary">
+          <span>Explore Work</span>
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4.5 10h11M10.5 5l5 5-5 5"/></svg>
+        </a>
+        <a href="about.html" class="btn btn--hero-secondary">
+          <span>About &amp; Experience</span>
+        </a>
+      </div>
+
+      <div class="hero__socials-row">
+        <div class="hero__socials" id="heroSocials" aria-label="Tautan profil sosial"></div>
+        <span class="hero__time" id="localTime">Selamat datang ✨</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 Flanking Light-Glassmorphism Mini Dashboard Widgets (Left & Right, Overlapping Mist) -->
+  <div class="hero-widgets" aria-label="Ringkasan dashboard kemampuan dan aktivitas">
+
+    <!-- Left Card (Tilted Left): Horizontal Progress Bars — Top Skills -->
+    <article class="hero-widget hero-widget--left">
+      <div class="hw-head">
+        <div>
+          <span class="hw-kicker">TOP SKILLS</span>
+          <h2 class="hw-title">Core Engineering</h2>
+        </div>
+        <span class="hw-pill">AI · Web</span>
+      </div>
+
+      <div class="hw-bars">
+        <div class="hw-bar-row">
+          <div class="hw-bar-meta"><span>Python &amp; ML</span><strong>94%</strong></div>
+          <div class="hw-track"><i style="--w:94%"></i></div>
+        </div>
+        <div class="hw-bar-row">
+          <div class="hw-bar-meta"><span>Signal &amp; CV</span><strong>90%</strong></div>
+          <div class="hw-track"><i style="--w:90%"></i></div>
+        </div>
+        <div class="hw-bar-row">
+          <div class="hw-bar-meta"><span>Kotlin &amp; Compose</span><strong>88%</strong></div>
+          <div class="hw-track"><i style="--w:88%"></i></div>
+        </div>
+        <div class="hw-bar-row">
+          <div class="hw-bar-meta"><span>React &amp; Flutter</span><strong>86%</strong></div>
+          <div class="hw-track"><i style="--w:86%"></i></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Right Card (Tilted Right): Clean Electric Purple Line Chart — Activity / Growth -->
+    <article class="hero-widget hero-widget--right">
+      <div class="hw-head">
+        <div>
+          <span class="hw-kicker">ACTIVITY</span>
+          <h2 class="hw-title">Build Velocity</h2>
+        </div>
+        <span class="hw-pill">6 Shipped</span>
+      </div>
+
+      <svg class="hw-chart" viewBox="0 0 260 112" fill="none" aria-label="Grafik pertumbuhan proyek dan riset 2024 hingga 2026">
+        <defs>
+          <linearGradient id="hwChartFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.30"/>
+            <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <line x1="8" y1="22" x2="252" y2="22" stroke="#162E24" stroke-opacity="0.08" stroke-dasharray="3 4"/>
+        <line x1="8" y1="54" x2="252" y2="54" stroke="#162E24" stroke-opacity="0.08" stroke-dasharray="3 4"/>
+        <line x1="8" y1="86" x2="252" y2="86" stroke="#162E24" stroke-opacity="0.10"/>
+
+        <path d="M12 82 C44 80, 62 64, 88 60 C118 55, 134 38, 168 36 C196 34, 214 18, 246 15 L246 96 L12 96 Z" fill="url(#hwChartFill)"/>
+        <path d="M12 82 C44 80, 62 64, 88 60 C118 55, 134 38, 168 36 C196 34, 214 18, 246 15" stroke="#8B5CF6" stroke-width="2.6" stroke-linecap="round"/>
+
+        <circle cx="88" cy="60" r="3.5" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="2"/>
+        <circle cx="168" cy="36" r="3.5" fill="#FFFFFF" stroke="#8B5CF6" stroke-width="2"/>
+        <circle cx="246" cy="15" r="4.5" fill="#8B5CF6"/>
+        <circle cx="246" cy="15" r="9" fill="#8B5CF6" fill-opacity="0.24"/>
+      </svg>
+
+      <div class="hw-foot">
+        <span>2024</span>
+        <span>2025</span>
+        <strong>2026 · Now</strong>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ CURATED WORK CAROUSEL (PANORAMIC 3D CURVED SHOWCASE) ============ -->
+<section class="section section--first works" id="works">
+  <div class="container">
+    <div class="works-topbar">
+      <div class="works-topbar__heading">
+        <h2 class="section-title works-topbar__title" data-decrypt>Curated <em>Work</em></h2>
+        <button type="button" class="nb-sticker nb-sticker--pink" data-sticker="works" hidden>
+          <span>🎯 Klik Stiker = Dopamin!</span>
+        </button>
+      </div>
+      <a href="projects.html" class="works-explore">explore all (6) →</a>
+    </div>
+  </div>
+
+  <div class="pc-stage" id="worksCarousel" role="region" aria-roledescription="carousel" aria-label="Curated Projects Showcase">
+    <div class="pc-arc" aria-hidden="true"></div>
+
+    <div class="pc-viewport" id="worksViewport" tabindex="0" role="group" aria-label="Galeri proyek interaktif">
+      <div class="pc-track" id="worksCarouselTrack"></div>
+    </div>
+
+    <div class="container pc-footer">
+      <div class="pc-caption" id="pcActiveCaption">
+        <strong class="pc-caption__title">KetikKertas</strong>
+        <span class="pc-caption__line">Keyboard kertas A4 berbasis ArUco, MediaPipe &amp; ML.</span>
+      </div>
+      <div class="pc-controls" aria-label="Navigasi galeri proyek">
+        <button type="button" class="pc-btn" id="pcPrevBtn" aria-label="Proyek sebelumnya">←</button>
+        <div class="pc-dots" id="pcDots" role="group" aria-label="Pilih proyek"></div>
+        <button type="button" class="pc-btn" id="pcNextBtn" aria-label="Proyek berikutnya">→</button>
+        <button type="button" class="pc-btn pc-btn--toggle" id="pcToggleBtn" aria-pressed="false" aria-label="Jeda animasi geser kanan">Pause</button>
+      </div>
+    </div>
+
+    <p class="visually-hidden" role="status" aria-live="polite" id="pcStatus"></p>
+  </div>
+</section>
+
+<!-- ============ SCROLL-LINKED ALTERNATING VERTICAL EXPERIENCE TIMELINE ============ -->
+<section class="section experience band--forest" id="experience">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <div class="section-head__titlebox">
+        <h2 class="section-title" data-decrypt>Engineering <em>Experience</em></h2>
+        <p class="section-sub">
+          Perjalanan riset AI terapan, arsitektur computer vision, dan rekayasa perangkat lunak di ITS.
+        </p>
+      </div>
+    </div>
+
+    <div class="timeline" id="experienceTimeline"></div>
+
+    <div class="section-cta">
+      <a href="about.html" class="btn btn--glass">
+        <span>Full Story &amp; 2D Access Card</span>
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4.5 10h11M10.5 5l5 5-5 5"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPLORE, EXPERIMENT && SAY HELLO (3-CARD BENTO TEASER HUB) ============ -->
+<section class="section explore" id="explore">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <div class="section-head__titlebox">
+        <h2 class="section-title" data-decrypt>Explore, experiment <em>&amp;&amp; say hello</em></h2>
+      </div>
+    </div>
+
+    <div class="teaser-bento">
+
+      <a href="uses.html" class="teaser-card specular-card">
+        <div class="teaser-card__visual">
+          <div class="teaser-dock">
+            <span class="teaser-pill teaser-pill--accent">Python</span>
+            <span class="teaser-pill">PyTorch</span>
+            <span class="teaser-pill">YOLOv8</span>
+            <span class="teaser-pill">Kotlin</span>
+            <span class="teaser-pill teaser-pill--accent">Go (Gin)</span>
+            <span class="teaser-pill">React</span>
+          </div>
+        </div>
+        <div class="teaser-card__foot">
+          <div>
+            <span class="teaser-card__label">USES</span>
+            <h3 class="teaser-card__title">Development Arsenal</h3>
+            <p class="teaser-card__desc">Check out my favorite tools &amp; stack</p>
+          </div>
+          <span class="teaser-card__arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+
+      <a href="about.html" class="teaser-card specular-card">
+        <div class="teaser-card__visual">
+          <div class="teaser-profile">
+            <div class="teaser-avatar">
+              <img src="assets/foto.jpg" alt="Potret Muhammad Rafie" width="58" height="58" loading="lazy" />
+            </div>
+            <div class="teaser-profile__meta">
+              <strong>Muhammad Rafie S. B.</strong>
+              <span>AI &amp; Software Dev · ITS</span>
+            </div>
+          </div>
+          <div class="teaser-dock">
+            <span class="teaser-pill teaser-pill--accent">2D Verlet ID Card</span>
+            <span class="teaser-pill">Full Bio</span>
+          </div>
+        </div>
+        <div class="teaser-card__foot">
+          <div>
+            <span class="teaser-card__label">BEHIND THE CODE</span>
+            <h3 class="teaser-card__title">About &amp; Access Card</h3>
+            <p class="teaser-card__desc">Bio, experience &amp; 2D&nbsp;lanyard</p>
+          </div>
+          <span class="teaser-card__arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+
+      <a href="guestbook.html" class="teaser-card specular-card">
+        <div class="teaser-card__visual">
+          <div class="teaser-gb-lines" id="teaserGbLines">
+            <p class="teaser-gb-empty">Belum ada pesan publik. Tulis pesan pertama →</p>
+          </div>
+        </div>
+        <div class="teaser-card__foot">
+          <div>
+            <span class="teaser-card__label">GUESTBOOK</span>
+            <h3 class="teaser-card__title">Leave Your Mark</h3>
+            <p class="teaser-card__desc">Let me know you were here</p>
+          </div>
+          <span class="teaser-card__arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PEAK-END CONVERSATIONAL CONTACT CLOSING ============ -->
+<section class="section contact band--forest band--no-bottom" id="contact">
+  <div class="container">
+    <div class="contact-card specular-card">
+      <div class="contact-card__top">
+        <button type="button" class="nb-sticker nb-sticker--lime" data-sticker="contact" hidden>
+          <span>🤝 Gas Ngulik Bareng!</span>
+        </button>
+        <h2 class="contact-card__title" data-decrypt>Let's build something <em>remarkable.</em></h2>
+        <p class="contact-card__sub">
+          Pilih konteks diskusi di bawah untuk menyiapkan pesan instan, atau langsung salin email gw dalam satu klik.
+        </p>
+      </div>
+
+      <div class="intent-bar" id="intentChips" role="radiogroup" aria-label="Pilih topik diskusi"></div>
+
+      <div class="intent-preview">
+        <p class="intent-preview__text" id="intentPreviewText"></p>
+      </div>
+
+      <div class="contact-card__actions">
+        <button type="button" class="btn btn--bevel" id="copyEmail">
+          <span id="mailText">rafiesafar13@gmail.com</span>
+          <span class="btn__badge">Salin Email</span>
+        </button>
+        <a href="mailto:rafiesafar13@gmail.com" class="btn btn--glass" id="mailtoBtn">
+          <span>Kirim Email ↗</span>
+        </a>
+        <a href="https://wa.me/6282129220276" target="_blank" rel="noopener" class="btn btn--glass" id="waBtn">
+          <span>Chat WhatsApp ↗</span>
+        </a>
+      </div>
+
+      <div class="contact-card__socials" id="socials"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer band--forest band--no-top band--no-bottom">
+  <div class="container footer__inner">
+    <div class="footer__left">
+      <span>© <span id="year">2026</span> <strong id="footName">Muhammad Rafie Safaraz Barus</strong></span>
+      <span class="footer__sep" aria-hidden="true">·</span>
+      <span id="footLoc">Surabaya, Indonesia</span>
+    </div>
+    <div class="footer__right">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="uses.html">Uses</a>
+      <a href="guestbook.html">Guestbook</a>
+      <button type="button" class="footer__linkbtn" id="footerLlmsBtn">llms.txt</button>
+    </div>
+  </div>
+</footer>
+
+<dialog class="modal" id="caseDialog" closedby="any" aria-labelledby="caseDialogTitle">
+  <div class="modal__box specular-card">
+    <div class="modal__head">
+      <div>
+        <span class="modal__type" id="caseDialogType">Case Study</span>
+        <h3 class="modal__title" id="caseDialogTitle">Project Title</h3>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="modal__close" aria-label="Tutup detail studi kasus">✕</button>
+      </form>
+    </div>
+    <div class="modal__body" id="caseDialogBody"></div>
+  </div>
+</dialog>
+
+<dialog class="modal" id="cmdDialog" closedby="any" aria-labelledby="cmdDialogTitle">
+  <div class="modal__box modal__box--cmd specular-card">
+    <div class="modal__head">
+      <div>
+        <span class="modal__type">Quick Navigation &amp; Specs</span>
+        <h3 class="modal__title" id="cmdDialogTitle">Command <em>Palette</em></h3>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="modal__close" aria-label="Tutup Command Palette">✕</button>
+      </form>
+    </div>
+    <div class="modal__body">
+      <div class="cmd-grid">
+        <a href="projects.html" class="cmd-item">
+          <strong>Buka Halaman Projects (6)</strong>
+          <span>6 repositori pilihan dari GitHub @reayf</span>
+        </a>
+        <a href="about.html" class="cmd-item">
+          <strong>Buka Halaman About &amp; 2D Lanyard</strong>
+          <span>Full Bio + Experience Timeline + Arsenal</span>
+        </a>
+        <a href="uses.html" class="cmd-item">
+          <strong>Buka Halaman Uses &amp; Arsenal</strong>
+          <span>Stack AI/ML, Mobile, &amp; daily setup</span>
+        </a>
+        <a href="guestbook.html" class="cmd-item">
+          <strong>Buka Halaman Guestbook</strong>
+          <span>Tulis pesan di dinding pengunjung</span>
+        </a>
+      </div>
+      <div class="llms-box">
+        <div class="llms-box__head">
+          <strong>Developer &amp; AI Agent Profile (<code>/llms.txt</code>)</strong>
+          <button type="button" class="btn btn--ghost" id="copyLlmsBtn">Salin Markdown</button>
+        </div>
+        <pre class="llms-box__pre" id="llmsContent"></pre>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

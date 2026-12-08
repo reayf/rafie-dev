@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="id" data-theme="electics">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Rafie — Rekayasa Kecerdasan Artifisial ITS</title>
+<meta name="description" content="Muhammad Rafie Safaraz Barus — mahasiswa Rekayasa Kecerdasan Artifisial ITS yang bikin website interaktif. Portfolio ini dibangun dari nol tanpa framework." />
+<meta name="author" content="Muhammad Rafie Safaraz Barus" />
+<meta name="theme-color" content="#0f1435" />
+<link rel="canonical" href="https://rafiebarus.vercel.app/" />
+
+<!-- Preview waktu link-nya di-share (WhatsApp, LinkedIn, X, dsb).
+     URL gambarnya WAJIB absolut — crawler gak nge-resolve path relatif. -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="rafie.dev" />
+<meta property="og:url" content="https://rafiebarus.vercel.app/" />
+<meta property="og:title" content="Muhammad Rafie Safaraz Barus — Rekayasa Kecerdasan Artifisial ITS" />
+<meta property="og:description" content="Mahasiswa RKA ITS yang bikin website interaktif. Portfolio ini dibangun dari nol — tanpa framework, tanpa template." />
+<meta property="og:image" content="https://rafiebarus.vercel.app/assets/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="id_ID" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Muhammad Rafie Safaraz Barus — Rekayasa Kecerdasan Artifisial ITS" />
+<meta name="twitter:description" content="Mahasiswa RKA ITS yang bikin website interaktif. Dibangun dari nol, tanpa framework." />
+<meta name="twitter:image" content="https://rafiebarus.vercel.app/assets/og.jpg" />
+
+<!-- Data terstruktur: ini yang bikin Google ngerti halaman ini tentang SIAPA,
+     bukan cuma kumpulan kata. Penting banget buat situs personal branding —
+     tanpa ini, mesin pencari cuma nebak dari teks. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Muhammad Rafie Safaraz Barus",
+  "alternateName": "Rafie",
+  "url": "https://rafiebarus.vercel.app/",
+  "image": "https://rafiebarus.vercel.app/assets/og.jpg",
+  "jobTitle": "Mahasiswa Rekayasa Kecerdasan Artifisial",
+  "description": "Mahasiswa Rekayasa Kecerdasan Artifisial ITS yang bikin website interaktif.",
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Institut Teknologi Sepuluh Nopember"
+  },
+  "address": { "@type": "PostalAddress", "addressLocality": "Surabaya", "addressCountry": "ID" },
+  "email": "mailto:rafiesafar13@gmail.com",
+  "knowsAbout": ["Machine Learning", "Data Analysis", "Web Development", "JavaScript", "Python"],
+  "sameAs": [
+    "https://github.com/reayf",
+    "https://www.linkedin.com/in/muhammad-rafie-safaraz-barus-972338378/",
+    "https://instagram.com/rafie.barus"
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230f1435'/><text x='50' y='74' font-size='70' font-weight='700' fill='%23f2ef4e' text-anchor='middle'>R</text></svg>" />
+</head>
+<body>
+
+<!-- ============ LAYER DEKORASI ============ -->
+<!-- Pita lanyard berjalan. Digambar di canvas karena teksturnya harus
+     dipotong & digeser tiap frame — gak bisa cuma pakai CSS. -->
+<canvas class="bgfx" id="bgCanvas" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- kursor custom (desktop only) -->
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__dot"></div>
+  <div class="cursor__ring"><span class="cursor__label"></span></div>
+</div>
+
+<!-- progress scroll -->
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<!-- ============ PRELOADER ============ -->
+<div id="preloader" class="preloader">
+  <div class="preloader__inner">
+    <div class="preloader__word" id="preWord">MEMBANGUN</div>
+    <div class="preloader__bar"><i id="preBar"></i></div>
+    <div class="preloader__meta">
+      <span id="preCount">0</span><span>%</span>
+      <span class="preloader__file" id="preFile">index.html</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a href="#hero" class="nav__brand" data-magnetic data-cursor="home">
+    <span class="nav__mark" id="navMark">R</span>
+    <span class="nav__brandtext">rafie<i>.dev</i></span>
+  </a>
+
+  <nav class="nav__links" aria-label="Navigasi utama">
+    <a href="#about" class="nav__link" data-nav="about"><i>01</i>Tentang</a>
+    <a href="#skills" class="nav__link" data-nav="skills"><i>02</i>Skill</a>
+    <a href="#lab" class="nav__link" data-nav="lab"><i>03</i>Lab</a>
+    <a href="#works" class="nav__link" data-nav="works"><i>04</i>Karya</a>
+    <a href="#guestbook" class="nav__link" data-nav="guestbook"><i>05</i>Buku Tamu</a>
+    <a href="#contact" class="nav__link" data-nav="contact"><i>06</i>Kontak</a>
+    <span class="nav__pill" id="navPill" aria-hidden="true"></span>
+  </nav>
+
+  <div class="nav__tools">
+    <div class="palette" id="palette" role="group" aria-label="Ganti tema warna">
+      <button class="palette__sw" data-theme-set="electics" style="--sw:#f2ef4e" title="Electics" aria-label="Tema Electics"></button>
+      <button class="palette__sw" data-theme-set="kertas"   style="--sw:#1c2a8c" title="Kertas" aria-label="Tema Kertas"></button>
+      <button class="palette__sw" data-theme-set="rimba"    style="--sw:#0b3128" title="Rimba" aria-label="Tema Rimba"></button>
+      <button class="palette__sw" data-theme-set="arang"    style="--sw:#e2622b" title="Arang" aria-label="Tema Arang"></button>
+    </div>
+    <button class="iconbtn" id="soundBtn" data-magnetic title="Efek suara" aria-label="Nyalakan efek suara">
+      <span class="iconbtn__off">SFX</span><span class="iconbtn__on">SFX</span>
+    </button>
+    <button class="iconbtn" id="termToggle" data-magnetic title="Buka terminal (tekan ` )" aria-label="Buka terminal">&gt;_</button>
+    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <canvas id="heroGL" aria-hidden="true"></canvas>
+
+  <div class="hero__top">
+    <div class="hero__badge"><i class="dot"></i><span id="statusText">Open for work</span></div>
+    <div class="hero__clock"><span id="clock">00:00:00</span><em id="loc">Indonesia</em></div>
+  </div>
+
+  <!-- Komposisi tipografi kinetik: nama lengkap tipis di atas, nama panggilan
+       raksasa yang hurufnya hidup satu-satu, profesi yang diketik di bawah.
+       Hurufnya dibangun JavaScript — lihat main.js bagian "NAMA KINETIK". -->
+  <div class="hero__center">
+    <p class="hero__eyebrow" id="heroEyebrow"><i></i><span></span><i></i></p>
+
+    <h1 class="hero__name" id="heroName">RAFIE</h1>
+
+    <div class="hero__role">
+      <span class="hero__role-pre">&lt;</span><span id="roleText"></span><span class="caret">|</span><span class="hero__role-pre">/&gt;</span>
+    </div>
+  </div>
+
+  <div class="hero__bottom">
+    <p class="hero__tagline" id="tagline"></p>
+    <div class="hero__cta">
+      <a href="#works" class="btn btn--solid" data-magnetic data-cursor="lihat">
+        <span>Lihat Karya</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#lab" class="btn btn--ghost" data-magnetic data-cursor="main">
+        <span>Coba Live Lab</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero__scroll" aria-hidden="true"><i></i>SCROLL</div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track" id="marqueeTrack"></div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section class="section about" id="about">
+  <div class="section__head reveal">
+    <span class="section__num">01</span>
+    <h2 class="section__title">Tentang<em>Gw</em></h2>
+  </div>
+
+  <div class="about__grid">
+    <div class="about__text" id="aboutText"></div>
+
+    <!-- LANYARD: tali pakai physics verlet, kartunya bisa ditarik & dilempar -->
+    <aside class="lanyard" id="lanyard">
+      <!-- strap digambar di canvas: tiap ruas tali = potongan tekstur yang
+           diputar ngikutin arah ruasnya, jadi cetakannya ikut melengkung -->
+      <canvas class="lanyard__canvas" id="strapCanvas" aria-hidden="true"></canvas>
+
+      <div class="idcard" id="idcard" data-cursor="tarik" role="button" tabindex="0"
+           aria-label="Kartu identitas — tarik untuk main, klik untuk balik">
+        <span class="idcard__clip" aria-hidden="true"></span>
+        <div class="idcard__inner" id="idcardInner">
+
+          <div class="idcard__face idcard__front">
+            <div class="idcard__photo">
+              <img id="idPhoto" alt="" hidden />
+              <span class="idcard__initial" id="idInitial">R</span>
+            </div>
+            <div class="idcard__info">
+              <b id="idName">RAFIE</b>
+              <span id="idRole">Web Developer</span>
+            </div>
+            <div class="idcard__foot">
+              <span class="idcard__barcode" aria-hidden="true"></span>
+              <span class="idcard__no" id="idNo">ID·2026</span>
+            </div>
+            <div class="idcard__org" id="idOrg"></div>
+          </div>
+
+          <div class="idcard__face idcard__back">
+            <b class="idcard__backttl">KARTU AKSES</b>
+            <div class="idcard__rows">
+              <div><i>Status</i><span id="metaStatus">Available</span></div>
+              <div><i>Basis</i><span id="metaLoc">Indonesia</span></div>
+              <div><i>Kampus</i><span id="metaCampus">—</span></div>
+              <div><i>Email</i><span id="idEmail">—</span></div>
+            </div>
+            <code class="idcard__code">console.log("halo")</code>
+            <span class="idcard__barcode" aria-hidden="true"></span>
+          </div>
+
+        </div>
+      </div>
+
+      <p class="lanyard__hint">tarik kartunya · lepas biar mantul · klik buat balik</p>
+    </aside>
+  </div>
+
+  <div class="stats" id="stats"></div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="section skills" id="skills">
+  <div class="section__head reveal">
+    <span class="section__num">02</span>
+    <h2 class="section__title">Senjata<em>Gw</em></h2>
+    <p class="section__sub">Hover buat lihat detail. Klik kategori buat filter.</p>
+  </div>
+
+  <div class="chips reveal" id="skillChips" role="tablist" aria-label="Filter skill"></div>
+  <div class="skillgrid" id="skillGrid"></div>
+</section>
+
+<!-- ============ LIVE LAB ============ -->
+<section class="section lab" id="lab">
+  <div class="section__head reveal">
+    <span class="section__num">03</span>
+    <h2 class="section__title">Live<em>Lab</em></h2>
+    <p class="section__sub">Ini bukan screenshot. Ini editor beneran — silakan ngoding di website gw.</p>
+  </div>
+
+  <div class="lab__tabs reveal">
+    <button class="lab__tab is-active" data-tab="editor">Code Editor</button>
+    <button class="lab__tab" data-tab="mixer">Style Mixer</button>
+    <span class="lab__tabbg" id="labTabBg"></span>
+  </div>
+
+  <!-- TAB 1: EDITOR -->
+  <div class="lab__panel is-active" data-panel="editor">
+    <div class="editor reveal">
+      <div class="editor__side">
+        <div class="editor__bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="editor__file">playground.html</span>
+          <button class="editor__reset" id="codeReset" title="Reset kode">⟲</button>
+        </div>
+        <textarea id="codeInput" spellcheck="false" aria-label="Editor kode"></textarea>
+        <div class="editor__presets" id="presets"></div>
+      </div>
+      <div class="editor__side editor__side--preview">
+        <div class="editor__bar">
+          <span class="editor__file">preview <i class="live">● live</i></span>
+          <span class="editor__ms" id="renderMs">0ms</span>
+        </div>
+        <iframe id="preview" title="Hasil preview kode" sandbox="allow-scripts"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: MIXER -->
+  <div class="lab__panel" data-panel="mixer">
+    <div class="mixer reveal">
+      <div class="mixer__controls" id="mixerControls"></div>
+      <div class="mixer__stage">
+        <div class="mixer__card" id="mixerCard">
+          <div class="mixer__cardhead">
+            <span class="mixer__ava" id="mixerAva">R</span>
+            <div>
+              <strong>Kartu Profil</strong>
+              <small>otak-atik tombol di sebelah →</small>
+            </div>
+          </div>
+          <p>Setiap tombol yang lo pencet nulis ulang CSS-nya secara live. Begini rasanya bikin design system.</p>
+          <button class="mixer__btn">Klik Gw</button>
+        </div>
+        <pre class="mixer__code"><code id="mixerCode"></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORKS ============ -->
+<section class="section works" id="works">
+  <div class="section__head reveal">
+    <span class="section__num">04</span>
+    <h2 class="section__title">Karya<em>Pilihan</em></h2>
+    <p class="section__sub">Geser / drag ke samping →</p>
+  </div>
+
+  <div class="rail" id="rail" tabindex="0" aria-label="Daftar karya, geser horizontal">
+    <div class="rail__track" id="railTrack"></div>
+  </div>
+  <div class="rail__nav">
+    <button class="railbtn" id="railPrev" aria-label="Sebelumnya">←</button>
+    <div class="rail__line"><i id="railLine"></i></div>
+    <button class="railbtn" id="railNext" aria-label="Berikutnya">→</button>
+  </div>
+
+  <!-- Recruiter hampir selalu ngecek GitHub. Mending dikasih jalannya. -->
+  <p class="works__more" id="worksMore"></p>
+</section>
+
+<!-- ============ GUESTBOOK ============ -->
+<section class="section guestbook" id="guestbook">
+  <div class="section__head reveal">
+    <span class="section__num">05</span>
+    <h2 class="section__title">Buku<em>Tamu</em></h2>
+    <p class="section__sub">Tinggalin jejak. Pesannya nempel di dinding ini.</p>
+  </div>
+
+  <form class="gb__form reveal" id="gbForm" autocomplete="off">
+    <input id="gbName" maxlength="20" placeholder="Nama kamu" aria-label="Nama" required />
+    <input id="gbMsg" maxlength="120" placeholder="Tulis pesan singkat..." aria-label="Pesan" required />
+    <!-- Kolom jebakan: disembunyiin dari mata & pembaca layar, tapi bot
+         pengisi-formulir tetap ngisi semua kolom yang ada. Kalau ini keisi,
+         server tau itu bukan manusia. -->
+    <input class="gb__trap" id="gbSite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <button class="btn btn--solid" type="submit" data-magnetic data-cursor="kirim">Tempel</button>
+  </form>
+  <p class="gb__note">Menyambung ke server…</p>
+
+  <div class="gb__wall" id="gbWall"></div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact">
+  <div class="contact__inner">
+    <span class="section__num reveal">06</span>
+    <h2 class="contact__big reveal">
+      <span>PUNYA IDE?</span>
+      <span class="outline">GW EKSEKUSI.</span>
+    </h2>
+
+    <button class="mail reveal" id="copyEmail" data-magnetic data-cursor="salin">
+      <span id="mailText">email@example.com</span>
+      <i>klik untuk salin</i>
+    </button>
+
+    <!-- Tiga hal yang dicari recruiter: email, GitHub, CV. -->
+    <div class="contact__actions" id="contactActions"></div>
+
+    <div class="socials" id="socials"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div>© <span id="year"></span> <b id="footName">Rafie</b> — dibangun dari nol, tanpa template.</div>
+  <div class="footer__hint">Tekan <kbd>`</kbd> buat terminal · <kbd>T</kbd> ganti tema · coba <kbd>↑↑↓↓←→←→BA</kbd></div>
+</footer>
+
+<!-- ============ TERMINAL ============ -->
+<div class="term" id="terminal" role="dialog" aria-label="Terminal" aria-hidden="true">
+  <div class="term__win">
+    <div class="term__bar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span>guest@rafie.dev — bash</span>
+      <button id="termClose" aria-label="Tutup terminal">✕</button>
+    </div>
+    <div class="term__body" id="termBody"></div>
+    <div class="term__input">
+      <span class="term__ps1">guest@rafie.dev:~$</span>
+      <input id="termInput" spellcheck="false" autocomplete="off" aria-label="Perintah terminal" />
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<!-- Adegan 3D jalan sebagai ES module terpisah: three.js cuma tersedia
+     dalam bentuk ESM, sementara main.js script biasa. Kalau file ini gagal
+     dimuat atau WebGL gak didukung, hero tetap tampil — cuma tanpa 3D-nya. -->
+<script type="module" src="js/hero3d.js"></script>
+</body>
+</html>
